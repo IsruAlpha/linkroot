@@ -20,7 +20,10 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@efferd": "https://efferd.com/r/{name}.json",
+    "@efferd": "https://efferd.com/r/{style}/{name}.json",
+    "@tailark-oss": "https://oss.tailark.com/r/radix/{name}.json",
+    "@uiarc": "https://uiarc.dev/r/{name}.json",
+    "@svgl": "https://svgl.app/r/{name}.json",
     "@motion-primitives": "https://motion-primitives.com/c/{name}.json",
     "@magicui": "https://magicui.design/r/{name}",
     "@forgeui": "https://forgeui.in/r/{name}.json"

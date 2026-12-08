@@ -27,17 +27,25 @@ const blogs = [
 	},
 ];
 
-export function BlogsSection() {
+export function BlogsSection({
+	basePath = "/blog",
+	showBackLink = true,
+}: {
+	basePath?: string;
+	showBackLink?: boolean;
+}) {
 	return (
 		<div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-start md:border-x md:border-border/20">
 			<div className="space-y-4 px-4 py-8 md:py-12">
-				<Link 
-					href="/" 
-					className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors"
-				>
-					<ArrowLeft className="size-4" />
-					Back to Home
-				</Link>
+				{showBackLink && (
+					<Link 
+						href="/" 
+						className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors"
+					>
+						<ArrowLeft className="size-4" />
+						Back to Home
+					</Link>
+				)}
 				<h1 className="font-semibold text-2xl tracking-wide md:text-4xl">
 					Latest Blogs
 				</h1>
@@ -51,7 +59,11 @@ export function BlogsSection() {
 				<FullWidthDivider className="opacity-20" />
 				<div className="divide-y divide-border/20">
 					{blogs.map((blog) => (
-						<BlogCard {...blog} key={blog.title} />
+						<BlogCard
+							{...blog}
+							href={`${basePath}/${blog.href.split("/").pop()}`}
+							key={blog.title}
+						/>
 					))}
 				</div>
 				<FullWidthDivider className="opacity-20" />

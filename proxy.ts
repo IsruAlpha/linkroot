@@ -19,6 +19,8 @@ export default authkitMiddleware({
       '/:username',
       // Dynamic OG image generation for social sharing previews
       '/api/og/:username',
+      // Public account count shown on the landing page
+      '/api/user-count',
     ],
   },
   redirectUri:

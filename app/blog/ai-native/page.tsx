@@ -1,28 +1,11 @@
 "use client";
 
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { FullWidthDivider } from "@/components/ui/full-width-divider";
-import { GridPattern } from "@/components/ui/grid-pattern";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Layout, Zap, Fingerprint } from "lucide-react";
 
 export default function AINativeBlogPost() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-outfit relative overflow-hidden">
-      <GridPattern
-        width={30}
-        height={30}
-        x={-1}
-        y={-1}
-        className={cn(
-          "[mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)] opacity-20",
-        )}
-      />
-      <Header />
-      <FullWidthDivider />
-      <main className="relative mx-auto w-full max-w-5xl before:absolute before:inset-y-0 before:-left-px before:w-px before:bg-border after:absolute after:inset-y-0 after:-right-px after:w-px after:bg-border">
+    <main className="relative mx-auto w-full max-w-5xl before:absolute before:inset-y-0 before:-left-px before:w-px before:bg-border after:absolute after:inset-y-0 after:-right-px after:w-px after:bg-border">
         <article className="mx-auto w-full max-w-3xl px-4 py-12 md:py-16">
           <Link 
             href="/blog" 
@@ -135,10 +118,7 @@ export default function AINativeBlogPost() {
             </div>
           </div>
         </article>
-        <FullWidthDivider />
-        <Footer />
       </main>
-    </div>
   );
 }
 

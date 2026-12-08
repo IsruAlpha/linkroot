@@ -11,6 +11,7 @@
 import type * as chatbot from "../chatbot.js";
 import type * as files from "../files.js";
 import type * as http from "../http.js";
+import type * as lib_md5 from "../lib/md5.js";
 import type * as links from "../links.js";
 import type * as myFunctions from "../myFunctions.js";
 import type * as polar from "../polar.js";
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   chatbot: typeof chatbot;
   files: typeof files;
   http: typeof http;
+  "lib/md5": typeof lib_md5;
   links: typeof links;
   myFunctions: typeof myFunctions;
   polar: typeof polar;

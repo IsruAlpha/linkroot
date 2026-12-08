@@ -27,7 +27,7 @@ export function ThemeSelector({ selectedThemeId, isPro, onSelect }: ThemeSelecto
             <ThemeCard
               key={pattern.id}
               pattern={pattern}
-              isSelected={selectedThemeId === pattern.id || (!selectedThemeId && pattern.id === "default-dark-grid")}
+              isSelected={selectedThemeId === pattern.id || (!selectedThemeId && pattern.id === "complex-multiplier")}
               onClick={() => onSelect(pattern.id)}
             />
           ))}

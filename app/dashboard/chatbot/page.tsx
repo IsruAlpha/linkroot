@@ -7,7 +7,7 @@ import { ChatInput } from "@/components/ui/chat-input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { CornerDownLeft, Bot, MessageSquare, Loader2, Sparkles } from "lucide-react";
+import { CornerDownLeft, Bot, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -154,7 +154,6 @@ export default function ChatbotPage() {
         <div className="space-y-6">
           <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-4">
             <h3 className="font-semibold flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-zinc-400" />
               Persona Preview
             </h3>
             <div className="bg-black border border-zinc-800 rounded-lg p-6 h-[300px] overflow-y-auto group relative">

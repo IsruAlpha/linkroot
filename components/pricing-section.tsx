@@ -1,6 +1,5 @@
 "use client";
 
-import { FullWidthDivider } from "@/components/ui/full-width-divider";
 import { Button } from "@/components/ui/button";
 import { CheckIcon } from "lucide-react";
 import { CheckoutLink } from "@convex-dev/polar/react";
@@ -11,64 +10,55 @@ import { api } from "@/convex/_generated/api";
 
 type PricingPlan = {
 	name: string;
+	tagline: string;
 	price: string;
 	period?: string;
-	description: string;
-	href?: string;
-	polarKey?: string;
 	featuresTitle: string;
 	features: string[];
+	href?: string;
+	polarKey?: string;
 	isPopular?: boolean;
 };
 
 const pricingPlans: PricingPlan[] = [
 	{
-		name: "STARTER",
+		name: "Starter",
+		tagline: "For everyone starting out",
 		price: "Free",
-		description: "Everything you need to get started",
-		featuresTitle: "FREE, FOREVER:",
-		features: [
-			"Unlimited links",
-			"Social media icons",
-
-			"Linkroot branding",
-		],
+		featuresTitle: "Free, forever:",
+		features: ["Unlimited links", "Social media icons", "Linkroot branding"],
 		href: "#",
 	},
 	{
-		name: "PRO",
+		name: "Pro",
 		isPopular: true,
 		polarKey: "pro",
+		tagline: "For creators who want more",
 		price: "$5",
-		period: "month",
-		description: "For creators who want more",
-		featuresTitle: "EVERYTHING IN STARTER, PLUS:",
+		period: "mo",
+		featuresTitle: "Everything in Starter, plus:",
 		features: [
 			"Remove Linkroot branding",
 			"Custom colors & fonts",
-			"Create chatbot ",
-			"AI Powered",
+			"Create your chatbot",
+			"AI powered",
 		],
 	},
 ];
 
 export function PricingSection() {
 	return (
-		<section className="mx-auto max-w-5xl place-content-center py-6 sm:min-h-screen sm:border-x sm:border-border/30 sm:py-4">
-			<div className="relative">
-				<FullWidthDivider position="top" className="opacity-40" />
-				<FullWidthDivider position="bottom" className="opacity-40" />
+		<section id="pricing" className="py-16 md:py-20">
+			<div className="mx-auto max-w-7xl px-6">
+				<div className="max-w-md space-y-6">
+					<h2 className="text-balance text-4xl font-medium tracking-tight text-muted-foreground lg:text-5xl">
+						<span className="text-foreground">Start free.</span>
+						<br />
+						Upgrade as you scale.
+					</h2>
+				</div>
 
-				<div className="grid grid-cols-1 gap-px bg-border/60 md:grid-cols-2 lg:grid-cols-4">
-					<div className="flex flex-col bg-background p-6 sm:p-8 md:col-span-2">
-						<p className="mb-4 text-muted-foreground text-sm uppercase tracking-wider sm:mb-6">
-							PRICING
-						</p>
-						<h1 className="font-outfit text-2xl font-bold leading-tight sm:text-3xl md:text-5xl">
-							Pricing that doesn't suck
-						</h1>
-					</div>
-
+				<div className="mt-12 grid gap-6 border *:p-8 max-lg:mx-auto max-lg:max-w-sm lg:mt-20 lg:grid-cols-2">
 					{pricingPlans.map((plan) => (
 						<PricingCard key={plan.name} plan={plan} />
 					))}
@@ -77,107 +67,139 @@ export function PricingSection() {
 		</section>
 	);
 }
+
 function PricingCard({ plan }: { plan: PricingPlan }) {
 	const { user } = useAuth();
 	const convexUser = useQuery(api.users.getMe);
 	const polarUser = useQuery(api.users.getMeForPolar);
 	const polarProductIds = useQuery(api.polar.getProductIds);
 	const signUpUrl = "/sign-up?return_to=/pricing";
-	
+
 	const isLoggedIn = !!user;
 	const isPro = !!convexUser?.isPro;
 	const hasEmail = !!polarUser?.email;
-	const polarProductId = (plan.polarKey && polarProductIds) 
-		? (polarProductIds as any)[plan.polarKey] 
-		: undefined;
+	const polarProductId =
+		plan.polarKey === "pro" && polarProductIds ? polarProductIds.pro : undefined;
 
 	return (
-		<div className="flex flex-col bg-background *:px-4 *:py-6">
-			<div className="border-b border-border/60">
-				<p className="mb-6 text-muted-foreground text-sm uppercase tracking-wider">
-					{plan.name}
-				</p>
-				<div className="mb-2 flex items-baseline gap-2">
-					<h2 className="font-bold text-4xl">{plan.price}</h2>
+		<div
+			className={
+				plan.isPopular
+					? "relative flex flex-col gap-8 bg-card shadow-xl max-lg:border-y lg:border-x"
+					: "flex flex-col gap-8 max-lg:border-b lg:border-r"
+			}
+		>
+			{plan.isPopular && (
+				<div className="absolute top-0 right-0 w-fit translate-x-px -translate-y-px rounded-bl bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-300 [corner-shape:bevel]">
+					Popular
+				</div>
+			)}
+			<div>
+				<p className="text-lg font-medium">{plan.name}</p>
+				<p className="text-lg font-medium text-muted-foreground">{plan.tagline}</p>
+
+				<div className="my-8 block text-4xl font-medium tracking-tight">
+					{plan.price}{" "}
 					{plan.period && (
-						<span className="text-muted-foreground text-xs">
-							/ {plan.period}
-						</span>
+						<span className="text-lg text-muted-foreground">/ {plan.period}</span>
 					)}
 				</div>
-				<p className="mb-8 line-clamp-1 text-muted-foreground">
-					{plan.description}
-				</p>
 
-				{!isLoggedIn ? (
-					<Button
-						asChild
-						className="w-full"
-						variant={plan.isPopular ? "default" : "outline"}
-					>
-						<a href={signUpUrl}>Get started</a>
-					</Button>
-				) : plan.polarKey ? (
-					/* This is the PRO plan */
-					isPro ? (
-						<Button
-							className="w-full"
-							variant="outline"
-							disabled
-						>
-							Current plan
-						</Button>
-					) : !hasEmail ? (
-						<Button
-							asChild
-							className="w-full"
-							variant={plan.isPopular ? "default" : "outline"}
-						>
-							<a href="/dashboard">Add email first</a>
-						</Button>
-					) : polarProductId ? (
-						<CheckoutLink polarApi={api.polar} productIds={[polarProductId]} className="w-full" lazy>
-							<Button
-								className="w-full"
-								variant={plan.isPopular ? "default" : "outline"}
-							>
-								Get started
-							</Button>
-						</CheckoutLink>
-					) : (
-						<Button
-							className="w-full"
-							variant={plan.isPopular ? "default" : "outline"}
-							disabled
-						>
-							Loading...
-						</Button>
-					)
-				) : (
-					/* This is the STARTER plan */
-					<Button
-						className="w-full"
-						variant="outline"
-						disabled
-					>
-						{!isPro ? "Current plan" : "Basic member"}
-					</Button>
-				)}
+				<PlanAction
+					plan={plan}
+					isLoggedIn={isLoggedIn}
+					isPro={isPro}
+					hasEmail={hasEmail}
+					polarProductId={polarProductId}
+					signUpUrl={signUpUrl}
+				/>
 			</div>
 
-			<div className="space-y-3 text-muted-foreground text-sm">
-				<p className="mb-6 text-xs uppercase">{plan.featuresTitle}</p>
-
-				{plan.features.map((feature) => (
-					<p
-						className="flex items-center gap-2 text-foreground/80"
-						key={feature}
-					>
-						<CheckIcon className="size-4" />
-						{feature}
-					</p>
-				))}
+			<div className="space-y-3 text-muted-foreground">
+				<p className="text-xs uppercase">{plan.featuresTitle}</p>
+				<ul className="list-outside space-y-3">
+					{plan.features.map((feature) => (
+						<li key={feature} className="flex items-center gap-3">
+							<CheckIcon className="size-3 text-muted-foreground" />
+							{feature}
+						</li>
+					))}
+				</ul>
 			</div>
 		</div>
+	);
+}
+
+function PlanAction({
+	plan,
+	isLoggedIn,
+	isPro,
+	hasEmail,
+	polarProductId,
+	signUpUrl,
+}: {
+	plan: PricingPlan;
+	isLoggedIn: boolean;
+	isPro: boolean;
+	hasEmail: boolean;
+	polarProductId?: string;
+	signUpUrl: string;
+}) {
+	const variant = plan.isPopular ? "default" : "outline";
+	const className = "w-full rounded-full";
+
+	if (!isLoggedIn) {
+		return (
+			<Button asChild className={className} variant={variant}>
+				<Link href={signUpUrl}>Get started</Link>
+			</Button>
+		);
+	}
+
+	if (!plan.polarKey) {
+		/* Starter plan */
+		return (
+			<Button className={className} variant="outline" disabled>
+				{!isPro ? "Current plan" : "Basic member"}
+			</Button>
+		);
+	}
+
+	/* Pro plan */
+	if (isPro) {
+		return (
+			<Button className={className} variant="outline" disabled>
+				Current plan
+			</Button>
+		);
+	}
+
+	if (!hasEmail) {
+		return (
+			<Button asChild className={className} variant={variant}>
+				<Link href="/dashboard">Add email first</Link>
+			</Button>
+		);
+	}
+
+	if (polarProductId) {
+		return (
+			<CheckoutLink
+				polarApi={api.polar}
+				productIds={[polarProductId]}
+				className="w-full"
+				lazy
+			>
+				<Button className={className} variant={variant}>
+					Get started
+				</Button>
+			</CheckoutLink>
+		);
+	}
+
+	return (
+		<Button className={className} variant={variant} disabled>
+			Loading…
+		</Button>
 	);
 }

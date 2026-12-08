@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Outfit } from 'next/font/google';
 import './globals.css';
+import '@/components/arc/foundation-scoped.css';
 import { ConvexClientProvider } from '@/components/ConvexClientProvider';
 import { withAuth } from '@workos-inc/authkit-nextjs';
 import { TooltipProvider } from '@/components/ui/tooltip';

@@ -2,10 +2,9 @@
 
 import { useQuery } from "convex/react"
 import { api } from "@/convex/_generated/api"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ExternalLink } from "lucide-react"
+import Link from "next/link"
 
 import { getPlatformIcon } from "@/components/platform-icons"
 import SocialCard from "@/components/forgeui/social-card"
@@ -35,9 +34,9 @@ export function PublicProfileClient({ username }: PublicProfileClientProps) {
         return (
             <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6 text-center space-y-6">
                 <h1 className="text-4xl font-black text-white font-outfit tracking-tighter">404</h1>
-                <p className="text-zinc-500 font-medium">This profile doesn't exist.</p>
+                <p className="text-zinc-500 font-medium">This profile doesn&apos;t exist.</p>
                 <Button asChild className="rounded-full bg-white text-black hover:bg-zinc-200">
-                    <a href="/">Create your own Linkroot</a>
+                    <Link href="/">Create your own Linkroot</Link>
                 </Button>
             </div>
         )
@@ -52,11 +51,12 @@ export function PublicProfileClient({ username }: PublicProfileClientProps) {
             <div className="max-w-xl w-full pt-10 pb-12 relative z-10">
                 <div className="flex justify-center">
                     <SocialCard
+                        dither={user.ditherAvatar !== false}
                         image={(user.image as string) || "https://github.com/shadcn.png"}
                         title={`${user.name || user.username}'s Linkroot`}
                         name={(user.name || user.username) as string}
                         pitch={(user.bio || "Welcome to my Linkroot profile.") as string}
-                        buttons={links.map((link: any) => ({
+                        buttons={links.map((link) => ({
                             label: link.title,
                             icon: getPlatformIcon(link.url),
                             link: link.url
@@ -67,7 +67,7 @@ export function PublicProfileClient({ username }: PublicProfileClientProps) {
                 {/* Footer */}
                 {!(user.isPro && user.removeBranding) && (
                     <div className="pt-20 flex justify-center">
-                        <a
+                        <Link
                             href="/"
                             className="group transition-opacity hover:opacity-80"
                         >
@@ -101,7 +101,7 @@ export function PublicProfileClient({ username }: PublicProfileClientProps) {
                                 </svg>
                                 Powered by Linkroot
                             </Badge>
-                        </a>
+                        </Link>
                     </div>
                 )}
             </div>

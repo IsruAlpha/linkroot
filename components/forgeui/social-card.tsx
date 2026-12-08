@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import type * as React from "react";
 import { motion } from "motion/react";
 import { LuArrowUpRight } from "react-icons/lu";
+import { DitherAvatar } from "@/components/ui/dither-avatar";
+import { ButtonGroup } from "@/components/arc/button-group/button-group";
 
 interface SocialCardProps {
   className?: string;
@@ -14,6 +15,8 @@ interface SocialCardProps {
   name: string;
   pitch: string;
   icon?: React.ReactNode;
+  /** Draw the profile photo as a dither. Defaults to true. */
+  dither?: boolean;
   buttons?: Array<{
     label: string;
     icon?: React.ReactNode;
@@ -28,6 +31,7 @@ const SocialCard = ({
   name,
   pitch,
   icon,
+  dither = true,
   buttons,
 }: SocialCardProps) => {
   const [isHovered, setHovered] = useState(false);
@@ -36,7 +40,7 @@ const SocialCard = ({
   return (
     <motion.div
       className={cn(
-        "group relative h-87.5 w-70 overflow-hidden rounded-2xl p-0 md:w-75",
+        "group relative h-95 w-78 overflow-hidden rounded-2xl p-0 md:w-84",
         "border border-neutral-200/60 bg-white/50 backdrop-blur-sm hover:cursor-pointer",
         "dark:border-neutral-800/60 dark:bg-neutral-950/50",
         "shadow-sm transition-shadow duration-300 hover:shadow-lg",
@@ -93,17 +97,15 @@ const SocialCard = ({
           </div>
         </div>
 
-      {(isHovered || isToggled) && (
+        {isHovered || isToggled ? (
           <>
-            <motion.img
-              src={image}
-              alt={title}
-              className="absolute top-6 right-4 h-18 w-18 rounded-sm shadow-lg ring-2 ring-white dark:ring-neutral-900"
-              width={500}
-              height={500}
+            <motion.div
+              className="absolute top-6 right-4 h-18 w-18 overflow-hidden rounded-sm shadow-lg ring-2 ring-white dark:ring-neutral-900"
               layoutId="card-image"
               transition={{ duration: 0.3, ease: "circIn" }}
-            />
+            >
+              <DitherAvatar src={image} alt={title} dither={dither} />
+            </motion.div>
 
             <motion.div
               className="absolute top-5.25 right-3.5 h-19.5 w-19.25 rounded-sm border border-dashed border-neutral-400/80 bg-transparent dark:border-neutral-600/80"
@@ -116,21 +118,19 @@ const SocialCard = ({
               transition={{ delay: 0.35, duration: 0.15, ease: "circIn" }}
             />
           </>
-        )}
+        ) : null}
       </div>
 
       <div className="mb-4 flex flex-col items-center px-6">
         {!(isHovered || isToggled) && (
           <>
-            <motion.img
-              src={image}
-              alt={title}
-              className="h-32.5 w-32.5 rounded-2xl border-4 border-white shadow-xl ring-1 ring-neutral-200/50 dark:border-neutral-900 dark:ring-neutral-800/50"
-              width={500}
-              height={500}
+            <motion.div
+              className="h-32.5 w-32.5 overflow-hidden rounded-2xl border-4 border-white shadow-xl ring-1 ring-neutral-200/50 dark:border-neutral-900 dark:ring-neutral-800/50"
               layoutId="card-image"
               transition={{ duration: 0.3, ease: "circIn" }}
-            />
+            >
+              <DitherAvatar src={image} alt={title} dither={dither} />
+            </motion.div>
             <div className="mt-4 text-center">
               <h4 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
                 {name}
@@ -171,19 +171,26 @@ const SocialCard = ({
           </p>
 
           <div className="space-y-2">
-            {buttons?.map((button, index) => (
-              <Link
-                target="_blank"
-                href={button.link ?? ""}
-                key={index}
-                className="flex w-full items-center gap-3 rounded-xl border border-neutral-200/60 bg-neutral-50/80 px-4 py-3 text-sm font-medium text-neutral-700 transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-100/80 hover:text-neutral-900 dark:border-zinc-800/60 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+            {buttons && buttons.length > 0 && (
+              <div
+                className="arc-scope -mx-1 max-h-[136px] overflow-y-auto overscroll-contain px-1 pb-1 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+                data-theme="dark"
               >
-                <span className="flex h-5 w-5 items-center justify-center text-neutral-500 dark:text-neutral-400">
-                  {button.icon}
-                </span>
-                {button.label}
-              </Link>
-            ))}
+                <ButtonGroup
+                  items={buttons.map((button, index) => ({
+                    id: `link-${index}`,
+                    label: button.label,
+                    icon: button.icon,
+                    href: button.link,
+                  }))}
+                  label="My links"
+                  orientation="vertical"
+                  size="sm"
+                  variant="outline"
+                  className="w-full"
+                />
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

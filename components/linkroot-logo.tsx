@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { useId } from "react";
 
-export function LinkrootLogo({ className }: { className?: string }) {
+export function LinkrootLogo({ className, textClassName }: { className?: string; textClassName?: string }) {
 	const clipId = useId();
 
 	return (
@@ -36,7 +36,7 @@ export function LinkrootLogo({ className }: { className?: string }) {
 					</clipPath>
 				</defs>
 			</svg>
-			<span className="font-outfit text-lg font-semibold tracking-tight">
+			<span className={cn("font-outfit text-lg font-semibold tracking-tight", textClassName)}>
 				Linkroot
 			</span>
 		</div>
