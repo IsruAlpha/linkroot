@@ -361,7 +361,7 @@ export default function DashboardPage() {
                                     </p>
                                 </div>
                                 <Switch
-                                    checked={user?.ditherAvatar !== false}
+                                    checked={user?.ditherAvatar === true}
                                     onCheckedChange={(checked) => {
                                         updateAvatarEffect({ dither: checked })
                                         toast.success(checked ? "Dither effect on" : "Dither effect off")
@@ -572,7 +572,7 @@ export default function DashboardPage() {
                         <Background themeId={user?.theme} />
                         <div className="relative z-10 flex w-full items-center justify-center">
                             <SocialCard
-                                dither={user?.ditherAvatar !== false}
+                                dither={user?.ditherAvatar === true}
                                 className="scale-[0.78] border-none bg-transparent text-white shadow-none dark:bg-transparent"
                                 image={user?.image || "https://github.com/shadcn.png"}
                                 title={`${(isEditingProfile ? editName : user?.name) || "User"}'s Linkroot`}

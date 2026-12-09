@@ -51,7 +51,7 @@ export function PublicProfileClient({ username }: PublicProfileClientProps) {
             <div className="max-w-xl w-full pt-10 pb-12 relative z-10">
                 <div className="flex justify-center">
                     <SocialCard
-                        dither={user.ditherAvatar !== false}
+                        dither={user.ditherAvatar === true}
                         image={(user.image as string) || "https://github.com/shadcn.png"}
                         title={`${user.name || user.username}'s Linkroot`}
                         name={(user.name || user.username) as string}

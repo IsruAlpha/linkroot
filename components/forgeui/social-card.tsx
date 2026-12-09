@@ -15,7 +15,7 @@ interface SocialCardProps {
   name: string;
   pitch: string;
   icon?: React.ReactNode;
-  /** Draw the profile photo as a dither. Defaults to true. */
+  /** Draw the profile photo as a dither. Defaults to false. */
   dither?: boolean;
   buttons?: Array<{
     label: string;
@@ -31,7 +31,7 @@ const SocialCard = ({
   name,
   pitch,
   icon,
-  dither = true,
+  dither = false,
   buttons,
 }: SocialCardProps) => {
   const [isHovered, setHovered] = useState(false);
